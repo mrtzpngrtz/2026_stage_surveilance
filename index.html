@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Überwachungszentrale</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="wall" aria-label="Monitorwand mit Live-Kamerabild"></canvas>
+  <video id="cam" playsinline muted autoplay></video>
+  <input type="file" id="file" accept="video/*" hidden>
+
+  <div id="boot" class="boot">
+    <div class="actions">
+      <button id="startBtn" class="btn">Kamera</button>
+      <button id="fileBtn" class="btn">Video</button>
+      <button id="testBtn" class="btn btn-dim">Test</button>
+    </div>
+    <p id="err" class="err" hidden></p>
+  </div>
+
+  <button id="menuBtn" class="burger is-hidden" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav id="menu" class="menu" hidden>
+    <div class="row">
+      <button data-act="less" id="lessBtn" aria-label="Weniger Monitore">−</button>
+      <span id="grid" class="readout">–</span>
+      <button data-act="more" id="moreBtn" aria-label="Mehr Monitore">+</button>
+    </div>
+    <button data-act="mode" id="modeBtn">S/W</button>
+    <button data-act="delay" id="delayBtn">Versatz an</button>
+    <button data-act="file">Video laden</button>
+    <button data-act="cam">Kamera</button>
+    <button data-act="fs">Vollbild</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
